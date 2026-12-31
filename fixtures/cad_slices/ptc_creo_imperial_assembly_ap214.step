@@ -1,0 +1,60 @@
+ISO-10303-21;
+HEADER;
+/* Sanitized structural slice modeled on PTC Creo AP214 imperial assembly with BREP_WITH_VOIDS */
+FILE_DESCRIPTION(('Creo Parametric STEP AP214 Imperial Assembly'),'2;1');
+FILE_NAME('ptc_creo_imperial_assembly_ap214.step','2026-03-03T14:00:00Z',('Design Eng'),('Example Robotics'),'PRO/ENGINEER BY PTC INC','CREO PARAMETRIC 10.0','Released');
+FILE_SCHEMA(('AUTOMOTIVE_DESIGN { 1 0 10303 214 1 1 1 1 }'));
+ENDSEC;
+DATA;
+#1 = APPLICATION_CONTEXT('automotive_design');
+#2 = PRODUCT_CONTEXT('',#1,'mechanical');
+#3 = PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
+
+/* Creo imperial INCH conversion referencing base SI mm unit (must yield ['in'] only) */
+#10 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
+#11 = LENGTH_MEASURE_WITH_UNIT(LENGTH_MEASURE(25.4),#10);
+#12 = DIMENSIONAL_EXPONENTS(1.0,0.0,0.0,0.0,0.0,0.0,0.0);
+#13 = ( CONVERSION_BASED_UNIT('INCH',#11) LENGTH_UNIT() NAMED_UNIT(#12) );
+#14 = ( NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.) );
+#15 = UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(0.0005),#13,'distance_accuracy_value','precision');
+#16 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#15)) GLOBAL_UNIT_ASSIGNED_CONTEXT((#13,#14)) REPRESENTATION_CONTEXT('Imperial3D','3D') );
+
+#20 = CARTESIAN_POINT('Origin',(0.0,0.0,0.0));
+#21 = CARTESIAN_POINT('MountPos',(4.5,2.0,0.0));
+#22 = DIRECTION('Z',(0.0,0.0,1.0));
+#23 = DIRECTION('X',(1.0,0.0,0.0));
+#24 = AXIS2_PLACEMENT_3D('RootFrame',#20,#22,#23);
+#25 = AXIS2_PLACEMENT_3D('ChildFrame',#21,#22,#23);
+
+/* Root Assembly */
+#30 = PRODUCT('CREO-ASM-300','Manifold Block Assembly','Hydraulic manifold assembly',(#2));
+#31 = PRODUCT_DEFINITION_FORMATION('A','Initial release',#30);
+#32 = PRODUCT_DEFINITION('CREO-ASM-300-PD','',#31,#3);
+#33 = PRODUCT_DEFINITION_SHAPE('','',#32);
+#34 = SHAPE_REPRESENTATION('CREO-ASM-300-Rep',(#24),#16);
+#35 = SHAPE_DEFINITION_REPRESENTATION(#33,#34);
+
+/* Leaf Part with BREP_WITH_VOIDS (internal cooling cavity) */
+#40 = PRODUCT('CREO-PRT-301','Hollow Manifold Block','Internal void manifold',(#2));
+#41 = PRODUCT_DEFINITION_FORMATION('A','Rev A',#40);
+#42 = PRODUCT_DEFINITION('CREO-PRT-301-PD','',#41,#3);
+#43 = PRODUCT_DEFINITION_SHAPE('','',#42);
+#44 = CLOSED_SHELL('OuterShell',());
+#45 = ORIENTED_CLOSED_SHELL('VoidCavity',*,#44,.F.);
+#46 = BREP_WITH_VOIDS('ManifoldSolidWithVoid',#44,(#45));
+#47 = ADVANCED_BREP_SHAPE_REPRESENTATION('CREO-PRT-301-Rep',(#24,#46),#16);
+#48 = SHAPE_DEFINITION_REPRESENTATION(#43,#47);
+#49 = MATERIAL_DESIGNATION('Ti-6Al-4V',(#43));
+
+/* Complex placement relationship */
+#60 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('1','ManifoldInst1','',#32,#42,'MNF-1');
+#61 = PRODUCT_DEFINITION_SHAPE('','',#60);
+#62 = ITEM_DEFINED_TRANSFORMATION('','',#24,#25);
+#63 = (
+  REPRESENTATION_RELATIONSHIP('','',#47,#34)
+  REPRESENTATION_RELATIONSHIP_WITH_TRANSFORMATION(#62)
+  SHAPE_REPRESENTATION_RELATIONSHIP()
+);
+#64 = CONTEXT_DEPENDENT_SHAPE_REPRESENTATION(#63,#61);
+ENDSEC;
+END-ISO-10303-21;

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.auditlintel/step-audit-mcp",
+  "title": "step-audit-mcp",
+  "description": "Zero-dependency read-only ISO 10303-21 STEP MCP server and CLI for assembly trees, BOM rollups, PDQ/AP242 auditing, ECO diffs, and EBOM reconciliation.",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "step-audit-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--root",
+          "description": "Allowed read-only workspace directory containing .step/.stp and EBOM files.",
+          "isRequired": false,
+          "isRepeated": true
+        },
+        {
+          "type": "named",
+          "name": "--max-file-mb",
+          "description": "Maximum readable STEP/EBOM file size in MiB (default: 50).",
+          "isRequired": false
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "STEP_AUDIT_ALLOWED_ROOTS",
+          "description": "OS path-separator delimited list of read-only allowed workspace root directories.",
+          "isRequired": false,
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+ISO-10303-21;
+HEADER;
+/* Sanitized structural slice modeled on CATIA / DACH AP242 export with \S\ & \X2\ umlauts and diameter */
+FILE_DESCRIPTION(('DACH Geh\S\duse \S\X20 mm mit Pr\S\|fma\S\_'),'2;1');
+FILE_NAME('catia_german_umlaut_voids_ap242.step','2026-03-07T12:30:00Z',('M\S\|ller'),('Werk M\S\|nchen'),'CATIA V5-6R2024 STEP AP242','CATIA','Freigegeben');
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
+ENDSEC;
+DATA;
+#1 = APPLICATION_CONTEXT('managed model based 3d engineering');
+#2 = PRODUCT_CONTEXT('',#1,'mechanical');
+#3 = PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
+
+#10 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
+#11 = ( NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.) );
+#12 = UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.0E-05),#10,'distance_accuracy_value','precision');
+#13 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#12)) GLOBAL_UNIT_ASSIGNED_CONTEXT((#10,#11)) REPRESENTATION_CONTEXT('CATIAContext','3D') );
+
+#20 = CARTESIAN_POINT('Ursprung',(0.0,0.0,0.0));
+#21 = DIRECTION('Z',(0.0,0.0,1.0));
+#22 = DIRECTION('X',(1.0,0.0,0.0));
+#23 = AXIS2_PLACEMENT_3D('Achse',#20,#21,#22);
+
+#30 = PRODUCT('DE-700','Getriebegeh\S\duse','Baugruppe mit F\S\|hrung und L\S\vchern \X2\00D8\X0\20',(#2));
+#31 = PRODUCT_DEFINITION_FORMATION('A','Stand A',#30);
+#32 = PRODUCT_DEFINITION('DE-700-PD','',#31,#3);
+
+#40 = PRODUCT('DE-701','Geh\S\duse \S\X20','Hohlk\S\vrper mit Innenma\S\_',(#2));
+#41 = PRODUCT_DEFINITION_FORMATION('A','Stand A',#40);
+#42 = PRODUCT_DEFINITION('DE-701-PD','',#41,#3);
+#43 = PRODUCT_DEFINITION_SHAPE('','',#42);
+#44 = CLOSED_SHELL('Aussen',());
+#45 = BREP_WITH_VOIDS('Hohlkoerper',#44,());
+#46 = ADVANCED_BREP_SHAPE_REPRESENTATION('DE-701-Rep',(#23,#45),#13);
+#47 = SHAPE_DEFINITION_REPRESENTATION(#43,#46);
+#48 = MATERIAL_DESIGNATION('EN AW-6082',(#43));
+
+#50 = PRODUCT('DE-702','Blechabdeckung \X2\00DC\X0\berzug','D\S\|nnblech Abdeckung',(#2));
+#51 = PRODUCT_DEFINITION_FORMATION('A','Stand A',#50);
+#52 = PRODUCT_DEFINITION('DE-702-PD','',#51,#3);
+#53 = PRODUCT_DEFINITION_SHAPE('','',#52);
+#54 = OPEN_SHELL('BlechSchale',());
+#55 = SHELL_BASED_SURFACE_MODEL('BlechModell',(#54));
+#56 = MANIFOLD_SURFACE_SHAPE_REPRESENTATION('DE-702-Rep',(#23,#55),#13);
+#57 = SHAPE_DEFINITION_REPRESENTATION(#53,#56);
+#58 = MATERIAL_DESIGNATION('1.4301 Edelstahl',(#53));
+
+#60 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('1','GehInst','',#32,#42,'G-1');
+#61 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('2','BlechInst','',#32,#52,'B-1');
+
+#70 = SURFACE_PROFILE_TOLERANCE('Prof_0.1','Formtoleranz',#12,#43);
+ENDSEC;
+END-ISO-10303-21;

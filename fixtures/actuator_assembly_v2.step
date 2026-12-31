@@ -1,0 +1,142 @@
+ISO-10303-21;
+HEADER;
+/* ECO Revision B of Industrial Servo Actuator Assembly:
+   - ASM-1000 Rev A -> B, SUB-1100 Rev A -> B
+   - PRT-1101 Rev A -> B, material 4140 -> 4340 Alloy Steel
+   - PRT-1104 Thermal Interface Gasket added under SUB-1100 (x1)
+   - PRT-1201 removed, replaced by PRT-1202 Reinforced Motor Mount Flange (7075-T6, 2 solids)
+   - FST-1301 quantity increased 4 -> 6
+   - Added PERPENDICULARITY_TOLERANCE semantic PMI */
+FILE_DESCRIPTION(('Industrial Servo Actuator Assembly - Rev B ECO Release'),'2;1');
+FILE_NAME('actuator_assembly_v2.step','2026-03-10T14:15:00Z',('Mechanical Design Team'),('Open Hardware Lab'),'STEP AP242 Exporter 2.1','Parametric CAD Suite 2026','ECO-2026-042');
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
+ENDSEC;
+DATA;
+#1 = APPLICATION_CONTEXT('managed model based 3d engineering');
+#2 = APPLICATION_PROTOCOL_DEFINITION('international standard','ap242_managed_model_based_3d_engineering',2014,#1);
+#3 = PRODUCT_CONTEXT('',#1,'mechanical');
+#4 = PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
+
+#10 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
+#11 = ( NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.) );
+#12 = ( MASS_UNIT() NAMED_UNIT(*) SI_UNIT(.KILO.,.GRAM.) );
+#13 = UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.0E-05),#10,'distance_accuracy_value','precision');
+#14 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#13)) GLOBAL_UNIT_ASSIGNED_CONTEXT((#10,#11,#12)) REPRESENTATION_CONTEXT('ActuatorContext','3D') );
+
+#20 = CARTESIAN_POINT('Origin',(0.0,0.0,0.0));
+#21 = DIRECTION('Z',(0.0,0.0,1.0));
+#22 = DIRECTION('X',(1.0,0.0,0.0));
+#23 = AXIS2_PLACEMENT_3D('RootFrame',#20,#21,#22);
+#30 = CARTESIAN_POINT('EnvelopeMax',(90.0,65.0,125.0));
+#31 = CARTESIAN_POINT('EnvelopeMin',(-90.0,-65.0,-10.0));
+
+/* Root Assembly: ASM-1000 Rev B */
+#100 = PRODUCT('ASM-1000','Servo Actuator Assembly','High-torque industrial servo actuator',(#3));
+#101 = PRODUCT_DEFINITION_FORMATION('B','ECO-2026-042 thermal & flange upgrade',#100);
+#102 = PRODUCT_DEFINITION('ASM-1000-PD','Top assembly',#101,#4);
+#103 = PRODUCT_DEFINITION_SHAPE('','',#102);
+#104 = SHAPE_REPRESENTATION('ASM-1000-Rep',(#23),#14);
+#105 = SHAPE_DEFINITION_REPRESENTATION(#103,#104);
+
+/* Sub-Assembly: SUB-1100 Rev B */
+#110 = PRODUCT('SUB-1100','Planetary Gearbox Subassembly','3-planet 5:1 reduction stage',(#3));
+#111 = PRODUCT_DEFINITION_FORMATION('B','Rev B gearbox with thermal gasket',#110);
+#112 = PRODUCT_DEFINITION('SUB-1100-PD','Gearbox subassembly',#111,#4);
+#113 = PRODUCT_DEFINITION_SHAPE('','',#112);
+#114 = SHAPE_REPRESENTATION('SUB-1100-Rep',(#23),#14);
+#115 = SHAPE_DEFINITION_REPRESENTATION(#113,#114);
+
+/* PRT-1101 Rev B - Upgraded to 4340 Alloy Steel */
+#120 = PRODUCT('PRT-1101','Planetary Gear 20T','Module 1.5 hardened helical gear',(#3));
+#121 = PRODUCT_DEFINITION_FORMATION('B','Rev B alloy upgrade',#120);
+#122 = PRODUCT_DEFINITION('PRT-1101-PD','Gear part',#121,#4);
+#123 = PRODUCT_DEFINITION_SHAPE('','',#122);
+#124 = CLOSED_SHELL('GearShell',());
+#125 = MANIFOLD_SOLID_BREP('PlanetaryGearBody',#124);
+#126 = ADVANCED_BREP_SHAPE_REPRESENTATION('PRT-1101-Rep',(#23,#125),#14);
+#127 = SHAPE_DEFINITION_REPRESENTATION(#123,#126);
+#128 = MATERIAL_DESIGNATION('4340 Alloy Steel',(#123));
+
+/* PRT-1102 Rev A - Unchanged */
+#130 = PRODUCT('PRT-1102','Gearbox Ring Housing','CNC machined outer ring housing',(#3));
+#131 = PRODUCT_DEFINITION_FORMATION('A','Rev A housing',#130);
+#132 = PRODUCT_DEFINITION('PRT-1102-PD','Housing part',#131,#4);
+#133 = PRODUCT_DEFINITION_SHAPE('','',#132);
+#134 = CLOSED_SHELL('HousingShell',());
+#135 = MANIFOLD_SOLID_BREP('RingHousingBody',#134);
+#136 = ADVANCED_BREP_SHAPE_REPRESENTATION('PRT-1102-Rep',(#23,#135),#14);
+#137 = SHAPE_DEFINITION_REPRESENTATION(#133,#136);
+#138 = MATERIAL_DESIGNATION('6061-T6 Aluminum',(#133));
+
+/* PRT-1103 Rev A - Unchanged */
+#140 = PRODUCT('PRT-1103','Sealed Bearing 6204','Deep groove ball bearing 20x47x14mm',(#3));
+#141 = PRODUCT_DEFINITION_FORMATION('A','Rev A bearing',#140);
+#142 = PRODUCT_DEFINITION('PRT-1103-PD','Bearing part',#141,#4);
+#143 = PRODUCT_DEFINITION_SHAPE('','',#142);
+#144 = CLOSED_SHELL('BearingShell',());
+#145 = MANIFOLD_SOLID_BREP('BearingBody',#144);
+#146 = ADVANCED_BREP_SHAPE_REPRESENTATION('PRT-1103-Rep',(#23,#145),#14);
+#147 = SHAPE_DEFINITION_REPRESENTATION(#143,#146);
+#148 = MATERIAL_DESIGNATION('52100 Chrome Steel',(#143));
+
+/* NEW PART: PRT-1104 Rev A - Thermal Interface Gasket */
+#175 = PRODUCT('PRT-1104','Thermal Interface Gasket','High-conductivity housing seal',(#3));
+#176 = PRODUCT_DEFINITION_FORMATION('A','Rev A gasket',#175);
+#177 = PRODUCT_DEFINITION('PRT-1104-PD','Gasket part',#176,#4);
+#178 = PRODUCT_DEFINITION_SHAPE('','',#177);
+#179 = CLOSED_SHELL('GasketShell',());
+#180 = MANIFOLD_SOLID_BREP('GasketBody',#179);
+#181 = ADVANCED_BREP_SHAPE_REPRESENTATION('PRT-1104-Rep',(#23,#180),#14);
+#182 = SHAPE_DEFINITION_REPRESENTATION(#178,#181);
+#183 = MATERIAL_DESIGNATION('Silicone Elastomer',(#178));
+
+/* REPLACEMENT PART: PRT-1202 Rev A - Reinforced Motor Mount Flange (replaces PRT-1201) */
+#150 = PRODUCT('PRT-1202','Reinforced Motor Mount Flange','Ribbed NEMA 34 high-stiffness flange',(#3));
+#151 = PRODUCT_DEFINITION_FORMATION('A','Rev A reinforced flange',#150);
+#152 = PRODUCT_DEFINITION('PRT-1202-PD','Reinforced flange part',#151,#4);
+#153 = PRODUCT_DEFINITION_SHAPE('','',#152);
+#154 = CLOSED_SHELL('FlangeShellMain',());
+#155 = MANIFOLD_SOLID_BREP('FlangeBodyMain',#154);
+#159 = CLOSED_SHELL('FlangeShellInsert',());
+#190 = MANIFOLD_SOLID_BREP('FlangeBodyInsert',#159);
+#156 = ADVANCED_BREP_SHAPE_REPRESENTATION('PRT-1202-Rep',(#23,#155,#190),#14);
+#157 = SHAPE_DEFINITION_REPRESENTATION(#153,#156);
+#158 = MATERIAL_DESIGNATION('7075-T6 Aluminum',(#153));
+
+/* FST-1301 Rev A - Quantity bumped 4 -> 6 */
+#160 = PRODUCT('FST-1301','M6x20 Socket Head Cap Screw','ISO 4762 M6x20 fastener',(#3));
+#161 = PRODUCT_DEFINITION_FORMATION('A','Rev A fastener',#160);
+#162 = PRODUCT_DEFINITION('FST-1301-PD','Fastener part',#161,#4);
+#163 = PRODUCT_DEFINITION_SHAPE('','',#162);
+#164 = CLOSED_SHELL('ScrewShell',());
+#165 = MANIFOLD_SOLID_BREP('ScrewBody',#164);
+#166 = ADVANCED_BREP_SHAPE_REPRESENTATION('FST-1301-Rep',(#23,#165),#14);
+#167 = SHAPE_DEFINITION_REPRESENTATION(#163,#166);
+#168 = MATERIAL_DESIGNATION('304 Stainless Steel',(#163));
+
+/* Assembly Links */
+#200 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-1','GearboxInst1','',#102,#112,'GBX-1');
+#201 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-2','FlangeInst1','',#102,#152,'FLG-1');
+#202 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-3','ScrewInst1','',#102,#162,'SCR-1');
+#203 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-4','ScrewInst2','',#102,#162,'SCR-2');
+#204 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-5','ScrewInst3','',#102,#162,'SCR-3');
+#205 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-6','ScrewInst4','',#102,#162,'SCR-4');
+#206 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-13','ScrewInst5','',#102,#162,'SCR-5');
+#207 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-14','ScrewInst6','',#102,#162,'SCR-6');
+
+#210 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-7','GearInst1','',#112,#122,'GR-1');
+#211 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-8','GearInst2','',#112,#122,'GR-2');
+#212 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-9','GearInst3','',#112,#122,'GR-3');
+#213 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-10','HousingInst1','',#112,#132,'HSG-1');
+#214 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-11','BearingInst1','',#112,#142,'BRG-1');
+#215 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-12','BearingInst2','',#112,#142,'BRG-2');
+#216 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('NAUO-15','GasketInst1','',#112,#177,'GSK-1');
+
+/* Semantic AP242 PMI (+1 PERPENDICULARITY_TOLERANCE) */
+#300 = DATUM_FEATURE('Datum A','Mounting face datum',#153,.T.);
+#301 = FLATNESS_TOLERANCE('Flatness_0.02','Mounting face flatness',#13,#153);
+#302 = POSITION_TOLERANCE('BoltCircle_0.05','Bolt hole true position',#13,#153);
+#303 = DIMENSIONAL_SIZE(#133,'BoreDiameter_47H7');
+#304 = PERPENDICULARITY_TOLERANCE('Perp_0.03','Shaft axis perpendicularity to Datum A',#13,#153);
+ENDSEC;
+END-ISO-10303-21;

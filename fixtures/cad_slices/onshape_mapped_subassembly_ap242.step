@@ -1,0 +1,60 @@
+ISO-10303-21;
+HEADER;
+/* Sanitized structural slice modeled on Onshape AP242 hybrid NAUO + MAPPED_ITEM export */
+FILE_DESCRIPTION(('Onshape AP242 Export with MAPPED_ITEM'),'2;1');
+FILE_NAME('onshape_mapped_subassembly_ap242.step','2026-03-05T10:00:00Z',('Hardware Eng'),('Example Robotics'),'Parasolid STEP AP242','Onshape','Released');
+FILE_SCHEMA(('AP242_MANAGED_MODEL_BASED_3D_ENGINEERING_MIM_LF { 1 0 10303 442 1 1 4 }'));
+ENDSEC;
+DATA;
+#1 = APPLICATION_CONTEXT('managed model based 3d engineering');
+#2 = PRODUCT_CONTEXT('',#1,'mechanical');
+#3 = PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
+
+#10 = ( LENGTH_UNIT() NAMED_UNIT(*) SI_UNIT(.MILLI.,.METRE.) );
+#11 = ( NAMED_UNIT(*) PLANE_ANGLE_UNIT() SI_UNIT($,.RADIAN.) );
+#12 = UNCERTAINTY_MEASURE_WITH_UNIT(LENGTH_MEASURE(1.0E-05),#10,'distance_accuracy_value','precision');
+#13 = ( GEOMETRIC_REPRESENTATION_CONTEXT(3) GLOBAL_UNCERTAINTY_ASSIGNED_CONTEXT((#12)) GLOBAL_UNIT_ASSIGNED_CONTEXT((#10,#11)) REPRESENTATION_CONTEXT('Onshape3D','3D') );
+
+#20 = CARTESIAN_POINT('Origin',(0.0,0.0,0.0));
+#21 = CARTESIAN_POINT('SpacerPos2',(60.0,0.0,0.0));
+#22 = DIRECTION('Z',(0.0,0.0,1.0));
+#23 = DIRECTION('X',(1.0,0.0,0.0));
+#24 = AXIS2_PLACEMENT_3D('OriginFrame',#20,#22,#23);
+#25 = AXIS2_PLACEMENT_3D('OffsetFrame',#21,#22,#23);
+#26 = CARTESIAN_TRANSFORMATION_OPERATOR_3D('','',#23,#22,#20,1.0,$);
+#27 = CARTESIAN_TRANSFORMATION_OPERATOR_3D('','',#23,#22,#21,1.0,$);
+
+/* Shared geometry via REPRESENTATION_MAP + MAPPED_ITEM */
+#30 = CLOSED_SHELL('SpacerShell',());
+#31 = MANIFOLD_SOLID_BREP('SpacerSolid',#30);
+#32 = ADVANCED_BREP_SHAPE_REPRESENTATION('SharedSpacerBrep',(#24,#31),#13);
+#33 = REPRESENTATION_MAP(#24,#32);
+#34 = MAPPED_ITEM('SpacerMapInst1',#33,#26);
+#35 = MAPPED_ITEM('SpacerMapInst2',#33,#27);
+
+/* Root assembly */
+#40 = PRODUCT('ONS-ASM-500','Rail Carrier Assembly','Linear rail carrier',(#2));
+#41 = PRODUCT_DEFINITION_FORMATION('A','Rev A',#40);
+#42 = PRODUCT_DEFINITION('ONS-ASM-500-PD','',#41,#3);
+#43 = PRODUCT_DEFINITION_SHAPE('','',#42);
+#44 = SHAPE_REPRESENTATION('ONS-ASM-500-Rep',(#24,#34,#35),#13);
+#45 = SHAPE_DEFINITION_REPRESENTATION(#43,#44);
+
+/* Leaf spacer part whose own SHAPE_REPRESENTATION references MAPPED_ITEM */
+#50 = PRODUCT('ONS-PRT-501','Precision Spacer','CNC turned spacer',(#2));
+#51 = PRODUCT_DEFINITION_FORMATION('A','Rev A',#50);
+#52 = PRODUCT_DEFINITION('ONS-PRT-501-PD','',#51,#3);
+#53 = PRODUCT_DEFINITION_SHAPE('','',#52);
+#54 = SHAPE_REPRESENTATION('ONS-PRT-501-Rep',(#24,#34),#13);
+#55 = SHAPE_DEFINITION_REPRESENTATION(#53,#54);
+#56 = MATERIAL_DESIGNATION('6061-T6 Aluminum',(#53));
+
+/* Hybrid NAUO links alongside MAPPED_ITEM */
+#60 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('1','Spacer1','',#42,#52,'SP-1');
+#61 = NEXT_ASSEMBLY_USAGE_OCCURRENCE('2','Spacer2','',#42,#52,'SP-2');
+
+/* Semantic PMI */
+#70 = DATUM('A','Primary axis',#53,.T.,'A');
+#71 = POSITION_TOLERANCE('Pos_0.05','Hole position',#12,#53);
+ENDSEC;
+END-ISO-10303-21;
